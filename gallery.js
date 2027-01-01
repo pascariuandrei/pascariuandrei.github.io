@@ -11,7 +11,7 @@ const fields=['series','year','dimensions','technique','theme','status','color']
 const val=(w,k)=>k==='dimensions'?(w.width&&w.height?w.width+' × '+w.height+' cm':''):k==='status'?(w.status||'unknown'):k==='year'?String(w.year||''):loc(w[k]);
 const label=(w,k)=>k==='status'?t(val(w,k)):(val(w,k)||t('unknown'));
 const title=w=>loc(w.title)||t('unnamed');
-const safeImg=(src,alt)=>{const i=E('img');i.alt=alt;i.loading='lazy';if(typeof src==='string'&&(/^(data:image\/(jpeg|png|webp|gif);base64,|https?:\/\/|\.\/|[a-zA-Z0-9_-]+\/)/.test(src)))i.src=src;return i};
+const safeImg=(src,alt)=>{const i=E('img');i.alt=alt;i.loading='lazy';i.decoding='async';if(typeof src==='string'&&(/^(data:image\/(jpeg|png|webp|gif);base64,|https?:\/\/|\.\/|[a-zA-Z0-9_-]+\/)/.test(src)))i.src=src;return i};
 let current=null, photo=0, scale=1;
 function renderFilters(){const root=$('#filters');root.replaceChildren();fields.forEach(k=>{const l=E('label','',t(k)),s=E('select');s.id='filter-'+k;s.setAttribute('aria-label',t(k));s.add(new Option(t('all'),''));const values=[...new Set(data.works.map(w=>val(w,k)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,lang,{numeric:true}));values.forEach(v=>s.add(new Option(k==='status'?t(v):v,v)));s.addEventListener('change',renderGallery);l.append(s);root.append(l)})}
 function selectSeries(v){$('#filter-series').value=v;renderGallery();document.getElementById('works').scrollIntoView()}
