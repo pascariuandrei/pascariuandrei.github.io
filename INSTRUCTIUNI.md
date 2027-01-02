@@ -1,26 +1,41 @@
-# Portofoliu Andrei Pascariu — versiunea 2 (fotografii separate)
+# Andrei Pascariu — Portofoliu V3
 
-## Prima actualizare (o singură dată)
-1. Dezarhivează pachetul într-un folder nou. Păstrează arhiva/copia originală pentru backup.
-2. Deschide index.html în Chrome sau Edge: verifică portofoliul și lucrările.
+## 1. Actualizarea GitHub Pages
+
+Arhiva include ultima versiune a catalogului transmisă de tine: 66 de lucrări, 71 de fișiere imagine. Toate imaginile rămân identice byte cu byte. Codul site-ului pornește din V2 și include noile funcții.
+
+1. Dezarhivează arhiva într-un folder nou.
+2. Deschide index.html în Chrome/Edge pentru o verificare locală.
 3. În GitHub, repository → Code → Add file → Upload files.
-4. Trage din folderul dezarhivat **fișierele** catalog.js, editor.html, index.html, style.css, gallery.js și **folderul images** (întreg, nu doar conținutul folderului). Confirmă că lista GitHub arată căile images/… . Nu încărca arhiva ZIP în GitHub. Dacă e nevoie, folosește GitHub Desktop (clonează repo, copiază fișierele și folderul în el, Commit to main, Push origin).
-5. Commit changes în ramura main. Nu trebuie să ștergi manual vechiul catalog.js; va fi înlocuit. Vechiul editor.js poate rămâne, dar nu mai este utilizat.
-6. După publicare verifică Settings → Pages → Visit site (Ctrl+F5 pentru reîmprospătare).
+4. Încarcă **index.html, style.css, gallery.js, editor.html, catalog.js și folderul images** (întreg; verifică paths images/…). Dacă toate fotografiile din ultima actualizare sunt deja în repository, sunt suficiente cele cinci fișiere HTML/CSS/JS de mai sus, deoarece numele și conținutul imaginilor nu s-au schimbat.
+5. Commit changes în main. Așteaptă publicarea și reîncarcă pagina (Ctrl+F5).
+6. Păstrează folderul complet local: îl vei folosi în editor. Nu încărca arhiva ZIP în GitHub direct.
 
-## Adăugarea sau modificarea lucrărilor
-1. Deschide editor.html în Chrome sau Edge, de pe calculator.
-2. Apasă **Import folder portofoliu** și selectează folderul complet care conține catalog.js și images. Browserul poate cere confirmarea accesului la fișiere. Editorul citește fișierele local, nu transmite fotografiile nicăieri.
-3. Editează lucrările ca înainte. Import fotografii pentru lucrări noi, iar în fișa unei lucrări poți adăuga mai multe imagini. Completează FR/EN/RO.
-4. Apasă **Export ZIP (catalog + fotografii)**.
-5. Dezarhivează actualizare_portofoliu.zip. Copiază noul catalog.js și folderul images în folderul tău local de portofoliu, înlocuind catalog.js. Păstrează în același folder editor.html, index.html, style.css și gallery.js.
-6. În GitHub, Code → Add file → Upload files: trage noul catalog.js și folderul images din arhiva dezarhivată. Verifică să fie în rădăcina repository-ului (images/… nu nume-folder/images/…). Commit changes.
-7. La următoarea sesiune, selectează din nou folderul local actualizat prin Import folder portofoliu.
+## 2. Administrare serii
+- Deschide editor.html în Chrome sau Edge.
+- Apasă Import folder portofoliu → selectează folderul complet V3, cu catalog.js și images.
+- Deschide **Administrare serii și text introductiv** (sub lista lucrărilor).
+- Selectează o serie. Modifică descrierea în FR, EN, RO. Textul este afișat automat pe fișa fiecărei lucrări din acea serie și când deschizi albumul.
+- Textul introductiv se editează separat.
+- Dacă schimbi numele întregii serii, folosește **Redenumește seria în toate lucrările** din aceeași secțiune, nu modificarea manuală a fiecărei fișe.
+- Sunt preconfigurate și unele serii fără lucrări momentan (vizibile doar în editor, până când adaugi lucrări).
+
+## 3. Tematică și stil
+În fișa unei lucrări, la **Tematică și stil artistic**, apasă + Etichetă nouă. Completează FR/EN/RO pentru fiecare cuvânt-cheie. Repetă pentru mai multe etichete. Poți reutiliza o etichetă existentă din selector.
+Exemplu: Cubisme / Cubism / Cubism + Surréalisme / Surrealism / Suprarealism.
+Vizitatorul poate selecta mai multe etichete simultan; selecția este cumulativă (AND: lucrarea trebuie să aibă toate etichetele selectate), împreună cu celelalte filtre.
+
+## 4. Fotografia de copertă (banner)
+- Deschide **Copertă, biografie, expoziții și contact**.
+- Apasă + Adaugă fotografia de copertă și selectează o poză locală.
+- Ideal: imagine panoramică, aproximativ 3:1, ex. 1800 × 550 px. Dacă proporția diferă, bannerul decupează central imaginea pentru afișare, fără a altera fișierul original.
+- Coperta este independentă de opere; nu devine o lucrare în galerie.
+- Dacă o elimini, site-ul revine la imaginea principală automată din galerie.
+
+## 5. Exportul ulterior
+Apasă Export ZIP (catalog + fotografii), dezarhivează și încarcă în GitHub noul catalog.js și folderul images. Copiază-le și în folderul local, peste versiunile precedente, păstrând editor.html și celelalte fișiere de cod. Coperta este exportată automat în folderul images. Editorul lucrează offline.
 
 ## Note
-- Editorul funcționează offline, inclusiv fără rețea. Nu cere cont/API/token și nu are biblioteci externe. Ciorna opțională se salvează local în browser; exportul ZIP este copia de rezervă mai sigură.
-- Poți importa vechiul catalog cu fotografii integrate prin Import catalog vechi.
-- Fotografiile existente au fost extrase identic din Base64 (fără recomprimare); fotografiile noi sunt redimensionate ca înainte, până la 2000 px, WebP.
-- Fișierele de imagine au nume stabile calculate după conținut; publicarea repetată nu schimbă numele celor nemodificate. Exportul include toate imaginile actuale. Ștergerea unei lucrări din editor o scoate din galerie, dar copiile vechi din repository pot rămâne: șterge manual fișierele neutilizate dacă dorești să nu mai fie accesibile la URL-ul lor curent; istoricul Git public poate păstra versiunile precedente.
-- Catalogul păstrează datele furnizate, inclusiv profilul și marcajele demo dacă există; verifică datele înainte de publicare.
-- Dacă site-ul a fost modificat separat după versiunea inițială, păstrează propriile modificări de index.html, style.css și gallery.js. Aceste fișiere din pachet provin din versiunea inițială furnizată. Noul catalog este compatibil cu galeria inițială.
+- Au fost mutate doar cele 11 descrieri identice din seria Philosophes; celelalte descrieri individuale, titluri, date, poze și informații ale profilului au fost păstrate.
+- Descrierile seriilor Bibliophiles și J’ai hâte de voir les mèmes sur la prochaine catastrophe sunt formulări propuse; le poți corecta în editor.
+- Interfața V3 a fost verificată programatic, inclusiv exportul ZIP, referințele către imagini, etichete și copertă. Nu a fost verificată vizual într-un browser real.
